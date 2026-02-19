@@ -1,0 +1,68 @@
+{
+    "data": {
+        "root" : "/fs/scratch/PAS2301/abhaumik1/NewsSummarization",
+        "ds": "cnn_dailymail"
+    },
+
+    "train": {
+        "experiment_name": "News_summarization",
+        "run_name" : "llama3.1_8B_sft_4bit-lora-run9_10k_steps_lr_2e-4",
+
+        "log_wandb": "True",
+
+        "model_name" : "unsloth/Meta-Llama-3.1-8B",
+        "max_seq_length": 2048,
+
+        "peft_model_params":{
+            "r": 8,
+            "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj",
+                     "gate_proj", "up_proj", "down_proj"],
+            "lora_alpha": 16,
+            "lora_dropout": 0,
+            "use_gradient_checkpointing": "unsloth"
+        },
+        
+        "per_device_train_batch_size": 8,
+        "per_device_eval_batch_size": 8,
+        "gradient_accumulation_steps": 4,
+
+        "eval_strategy": "steps",
+        "eval_steps": 500, 
+        "save_strategy": "steps",
+        "save_steps": 500,
+        "save_total_limit": 5,
+        "resume_pt": null,
+        "gpu_id": 0,
+
+        "init_lr": 2e-4,
+        "max_steps": 10000,
+        "warmup_steps": 500,
+        "lr_scheduler_type": "cosine",
+        "logging_steps": 1,
+        "optim": "adamw_8bit",
+        "weight_decay": 0.001,
+        "seed": 3047,
+        "root_output_dir": "/fs/scratch/PAS2301/abhaumik1/NewsSummarization/outputs"        
+    },
+
+    "eval": {
+    "split": "test",
+    "n_eval_samples": 1500,
+    "seed": 3707,
+    
+    "max_new_tokens": 200,
+    "device": "cuda",
+
+    "run_sft": true,
+    "run_gpt_baseline": true,
+
+    "gpt_model_name": "gpt-5-mini",
+    "gpt_max_new_tokens": 200,
+    "gpt_temperature": 0.3,
+    "batch_poll_interval": 30,
+
+    "test_dir": "/fs/scratch/PAS2301/abhaumik1/NewsSummarization/eval_outputs",
+    "experiment_name": "News_summarization",
+    "run_name": "llama3.1_8B_eval_sft_vs_gpt_5_mini_run_3_10k_steps"
+  }
+}
