@@ -1,7 +1,7 @@
-Reliable News Summarization via PEFT + Preference Alignment
+# Reliable News Summarization via PEFT + Preference Alignment
 Improving factual reliability and controllability of LLM-based news summarization using QLoRA fine-tuning and Direct Preference Optimization (DPO).
 
-Overview
+## Overview
 
 This project investigates post-training alignment and reliability gaps in large language models for news summarization.
 
